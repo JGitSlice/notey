@@ -5,7 +5,7 @@
 Notey is a cloud-native full-stack web application deployed on **Amazon Web Services (AWS)** using a **Three-Tier Architecture**. The project demonstrates **High Availability**, **Fault Tolerance**, **Auto Scaling**, and secure cloud deployment using **Amazon EC2**, **Amazon S3**, **Amazon RDS**, **Application Load Balancer (ALB)**, and **Auto Scaling Group (ASG)**.
 
 The backend is built with **Spring Boot** and deployed on **Amazon EC2**, while the frontend is developed using **HTML**, **CSS**, and **JavaScript** and hosted on **Amazon S3 Static Website Hosting**. Application data is stored in **Amazon RDS MySQL**, and PDF attachments are securely stored in **Amazon S3**.
-# Project Objectives
+## Project Objectives
 
 - Develop a full-stack cloud-native notes management application.
 - Deploy the frontend and backend on AWS.
@@ -14,7 +14,7 @@ The backend is built with **Spring Boot** and deployed on **Amazon EC2**, while 
 - Secure AWS resources using IAM Roles and Security Groups.
 - Gain hands-on experience with AWS cloud deployment and architecture.
 
-# Architecture Diagram
+## Architecture Diagram
 
 ![Architecture Diagram](screenshots/architecture-diagram.png)
 
@@ -34,13 +34,40 @@ The application follows a **Three-Tier Architecture** consisting of Presentation
 
 This architecture ensures scalability, high availability, and fault tolerance.
 
----
 
-# Project Implementation
 
-## Step 1: Getting Started
+## Tech Stack
 
-### Explore the Project
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** Java, Spring Boot, Spring Data JPA
+- **Build Tool:** Maven
+- **Database:** MySQL
+- **Cloud Platform:** Amazon Web Services (AWS)
+- **AWS Services:** EC2, S3, RDS, Application Load Balancer (ALB), Auto Scaling Group (ASG), IAM, Security Groups
+
+## AWS Services Used
+
+| Service | Purpose |
+|----------|----------|
+| Amazon EC2 | Backend Hosting |
+| Amazon S3 | Static Website Hosting & PDF Storage |
+| Amazon RDS MySQL | Database |
+| Application Load Balancer | Traffic Distribution |
+| Auto Scaling Group | High Availability & Fault Tolerance |
+| Launch Template | Auto Scaling Configuration |
+| Amazon Machine Image (AMI) | Backend Image |
+| IAM Roles | Secure AWS Access |
+| Security Groups | Network Security |
+
+
+
+
+
+## Project Implementation
+
+### Step 1: Getting Started
+
+#### Explore the Project
 
 Feel free to clone this repository, explore the source code, and use it as a learning resource for building and deploying cloud-native applications on AWS.
 
@@ -49,18 +76,18 @@ git clone https://github.com/your-username/notey.git
 ```
 
 
-## Step 2: Configuring Amazon RDS
+### Step 2: Configuring Amazon RDS
 
 Amazon RDS MySQL was configured to store user accounts and notes securely.
 
-### Amazon RDS
+#### Amazon RDS
 
 ![Amazon RDS](screenshots/rds.png)
 
 The database serves as the primary data storage layer for the application.
 
 
-## Step 3: Configuring Amazon S3
+### Step 3: Configuring Amazon S3
 
 Amazon S3 was configured for two purposes:
 
@@ -81,11 +108,11 @@ The **frontend bucket** hosts the static website files (HTML, CSS, and JavaScrip
 
 
 
-## Step 4: Deploying Backend on Amazon EC2
+### Step 4: Deploying Backend on Amazon EC2
 
 The Spring Boot backend was deployed on an Amazon EC2 instance running Ubuntu.
 
-### EC2 Instance
+#### EC2 Instance
 
 ![EC2 Instance](screenshots/backend-on-ec2-instance.png)
 
@@ -93,11 +120,11 @@ The backend application communicates with Amazon RDS and Amazon S3.
 
 
 
-## Step 5: Configuring IAM Role
+### Step 5: Configuring IAM Role
 
 An IAM Role was attached to the EC2 instance to securely access Amazon S3 without storing AWS credentials inside the application.
 
-### IAM Role
+#### IAM Role
 
 ![IAM Role](screenshots/ec2-s3-iam-role.png)
 
@@ -105,11 +132,11 @@ IAM Roles provide secure and temporary AWS credentials.
 
 
 
-## Step 6: Hosting the Frontend
+### Step 6: Hosting the Frontend
 
 The frontend was hosted using Amazon S3 Static Website Hosting.
 
-### Static Website Hosting
+#### Static Website Hosting
 
 ![S3 Website Hosting](screenshots/s3-hosting.png)
 
@@ -117,11 +144,11 @@ Users access the application directly through the S3 static website endpoint.
 
 
 
-## Step 7: Implementing Three-Tier Architecture
+### Step 7: Implementing Three-Tier Architecture
 
 The application was redesigned into a Three-Tier Architecture.
 
-### Architecture
+#### Architecture
 
 ![Three Tier Architecture](screenshots/three-tier.png)
 
@@ -135,7 +162,7 @@ This improves maintainability, scalability, and security.
 
 
 
-## Step 8: Implementing High Availability
+### Step 8: Implementing High Availability
 
 To eliminate a single point of failure, the backend was deployed using:
 
@@ -144,7 +171,7 @@ To eliminate a single point of failure, the backend was deployed using:
 - Target Groups
 - Health Checks
 
-### Application Load Balancer
+#### Application Load Balancer
 
 <p align="center">
   <img src="screenshots/alb.png" width="800" alt="Application Load Balancer"><br>
@@ -160,7 +187,7 @@ Traffic is automatically distributed among healthy backend instances.
 
 
 
-## Step 9: Implementing Auto Scaling
+### Step 9: Implementing Auto Scaling
 
 Auto Scaling was configured to improve fault tolerance.
 
@@ -170,7 +197,7 @@ The following AWS services were used:
 - Launch Template
 - Auto Scaling Group
 
-### Auto Scaling Group
+#### Auto Scaling Group
 
 ![Auto Scaling Group](screenshots/asg.png)
 
@@ -178,7 +205,7 @@ When an instance becomes unhealthy, Auto Scaling automatically launches a replac
 
 
 
-## Step 10: Application Demonstration
+### Step 10: Application Demonstration
 
 <p align="center">
   <img src="screenshots/home-page.png" width="800" alt="Home Page"><br>
@@ -210,56 +237,11 @@ When an instance becomes unhealthy, Auto Scaling automatically launches a replac
   <strong>Update Notes Page</strong>
 </p>
 
----
 
-# AWS Services Used
 
-| Service | Purpose |
-|----------|----------|
-| Amazon EC2 | Backend Hosting |
-| Amazon S3 | Static Website Hosting & PDF Storage |
-| Amazon RDS MySQL | Database |
-| Application Load Balancer | Traffic Distribution |
-| Auto Scaling Group | High Availability & Fault Tolerance |
-| Launch Template | Auto Scaling Configuration |
-| Amazon Machine Image (AMI) | Backend Image |
-| IAM Roles | Secure AWS Access |
-| Security Groups | Network Security |
 
----
 
-# Tech Stack
-
-## Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-
-## Backend
-
-- Java
-- Spring Boot
-- Spring Data JPA
-- Maven
-
-## Database
-
-- MySQL
-
-## Cloud
-
-- Amazon EC2
-- Amazon S3
-- Amazon RDS
-- Application Load Balancer
-- Auto Scaling Group
-- IAM
-- Security Groups
-
----
-
-# Key Features
+## Key Features
 
 - User Registration & Login
 - Create, Edit & Delete Notes
@@ -275,20 +257,20 @@ When an instance becomes unhealthy, Auto Scaling automatically launches a replac
 - Auto Scaling
 - Production-style AWS Deployment
 
----
 
-# 🚧 Challenges & Solutions
+
+## 🚧 Challenges & Solutions
 
 - **Auto Scaling Health Checks:** Created a new AMI, configured a Launch Template, and enabled backend auto-start using `systemd`.
 - **EC2 Memory Issues:** Configured swap memory for stable application startup.
 - **RDS Connectivity:** Updated Security Groups to allow secure communication between EC2 and RDS.
 - **Load Balancer Setup:** Configured Target Groups and Health Checks to ensure traffic reached only healthy instances.
 
-# Project Outcome
+## Project Outcome
 
 The project was successfully designed, deployed, and tested on AWS using cloud-native architecture.
 
-### Achievements
+#### Achievements
 
 - Developed a full-stack notes management application.
 - Hosted the frontend using Amazon S3.
@@ -302,9 +284,9 @@ The project was successfully designed, deployed, and tested on AWS using cloud-n
 - Achieved Fault Tolerance using Multi-AZ deployment.
 - Gained hands-on experience with AWS cloud architecture and deployment.
 
----
 
-# Future Enhancements
+
+## Future Enhancements
 
 - Dockerize the application
 - Deploy using Amazon ECS or Kubernetes (EKS)
@@ -313,15 +295,15 @@ The project was successfully designed, deployed, and tested on AWS using cloud-n
 - Configure CI/CD using GitHub Actions
 - Add HTTPS using AWS Certificate Manager
 
----
 
-# Author
+
+## Author
 
 **Jahid Khan**
 
-- GitHub: https://github.com/your-username
-- LinkedIn: https://linkedin.com/in/your-profile
+- GitHub: https://github.com/JGitSlice
+- LinkedIn: https://linkedin.com/in/jahid-khan-p
 
 ---
 
-## ⭐ If you found this project interesting, consider giving it a star!
+#### ⭐ If you found this project interesting, consider giving it a star!
